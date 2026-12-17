@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лестница Дейкстры — тренажёр алгоритма</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Лестница Дейкстры</h1>
+            <p class="subtitle">Пошаговый тренажёр поиска кратчайшего пути</p>
+        </header>
+
+        <main class="main">
+            <section class="canvas-section">
+                <div class="canvas-wrapper">
+                    <canvas id="graphCanvas" width="800" height="600"></canvas>
+                    <div class="canvas-hint">
+                        <p><strong>Построение графа:</strong> клик — вершина, перетаскивание между вершинами — ребро с весом</p>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h2>Управление</h2>
+                    <button id="startBtn" class="btn btn-primary">Начать</button>
+                    <button id="resetBtn" class="btn btn-secondary">Сбросить</button>
+                    <button id="clearBtn" class="btn btn-danger">Очистить граф</button>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Статус</h2>
+                    <div id="status" class="status-box">
+                        <p>Нарисуйте граф: вершины и рёбра с весами</p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Текущее состояние</h2>
+                    <div id="state" class="state-box">
+                        <p>Вершин: <span id="vertexCount">0</span></p>
+                        <p>Рёбер: <span id="edgeCount">0</span></p>
+                        <p>Начало: <span id="startVertex">—</span></p>
+                        <p>Цель: <span id="endVertex">—</span></p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Метки расстояний</h2>
+                    <div id="labels" class="labels-box">
+                        <p class="empty-state">Метки появятся при запуске</p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>История ходов</h2>
+                    <div id="moves" class="moves-box">
+                        <p class="empty-state">Ходы будут показаны здесь</p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Результат</h2>
+                    <div id="result" class="result-box">
+                        <p class="empty-state">Результат появится в конце</p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <section class="info-section">
+            <h2>Справка</h2>
+            <details>
+                <summary>Как использовать тренажёр?</summary>
+                <div class="info-content">
+                    <ol>
+                        <li><strong>Нарисуйте граф:</strong> кликайте на canvas для создания вершин, перетаскивайте между вершинами для создания взвешенных рёбер.</li>
+                        <li><strong>Выберите старт и цель:</strong> двойной клик на вершину назначает её началом (зелёный) или целью (красный).</li>
+                        <li><strong>Запустите алгоритм:</strong> нажимайте «Начать» — приложение инициализирует метки расстояний.</li>
+                        <li><strong>Пройдите шаги:</strong> выбирайте невизитированную вершину с наименьшей меткой, нажимайте на неё — приложение проверит ход и обновит соседние расстояния.</li>
+                        <li><strong>Завершите путь:</strong> когда достигнете цели, алгоритм покажет кратчайший путь с анимацией светового импульса.</li>
+                        <li><strong>Проверьте ошибки:</strong> если выбрали вершину неправильно, приложение объяснит, почему есть вершина с меньшей меткой.</li>
+                    </ol>
+                </div>
+            </details>
+            <details>
+                <summary>Что такое алгоритм Дейкстры?</summary>
+                <div class="info-content">
+                    <p>Алгоритм Дейкстры находит кратчайшие пути от одной вершины графа до остальных. Он работает жадно: на каждом шаге выбирает невизитированную вершину с наименьшей известной меткой расстояния, посещает её и обновляет метки соседей. Это работает для графов с неотрицательными весами рёбер и является основой для решения задач маршрутизации и оптимизации.</p>
+                </div>
+            </details>
+        </section>
+
+        <footer class="footer">
+            <p>Браузерный тренажёр для подготовки к собеседованиям и изучения алгоритмов</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
